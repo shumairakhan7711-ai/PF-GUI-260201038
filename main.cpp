@@ -21,10 +21,10 @@ int main()
     while (!WindowShouldClose())
     {
         BeginDrawing();
-        ClearBackground(BLACK);
+        ClearBackground(DARKBLUE);
 
         // screen
-        DrawRectangle(20, 20, 360, 80, DARKGRAY);
+        DrawRectangle(20, 20, 360, 80, BLACK);
         DrawText(display.c_str(), 30, 40, 40, WHITE);
 
         // buttons
@@ -34,7 +34,12 @@ int main()
             float y = 120 + (i / 4) * 92;
             Rectangle box = {x, y, 84, 84};
 
-            DrawRectangleRec(box, GRAY);
+            Color color = SKYBLUE;                  // numbers
+            if (i % 4 == 3) color = ORANGE;         // + - * /
+            if (labels[i] == "C") color = RED;
+            if (labels[i] == "=") color = GREEN;
+
+            DrawRectangleRec(box, color);
             DrawText(labels[i].c_str(), x + 32, y + 26, 30, WHITE);
 
             if (IsMouseButtonPressed(MOUSE_LEFT_BUTTON) &&
